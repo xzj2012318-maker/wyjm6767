@@ -1,0 +1,96 @@
+/* ============================================
+   全局基础样式 - 最小化重置
+   各站点自行定义主题风格
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+}
+
+a {
+  color: #1a56b8;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---- 红色警示文字（线索高亮用） ---- */
+.text-red {
+  color: #cc0000;
+  font-weight: bold;
+}
+
+.text-red--subtle {
+  color: #b03030;
+  font-weight: 500;
+}
+
+/* ---- 划掉/被删除 ---- */
+.strikethrough {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* ---- 模糊效果（用于隐藏内容） ---- */
+.blurred {
+  filter: blur(4px);
+  transition: filter 0.3s;
+  cursor: pointer;
+  user-select: none;
+}
+
+.blurred:hover {
+  filter: blur(0);
+}
+
+/* ---- HTML注释中隐藏的内容（用CSS模拟） ---- */
+.comment-hidden {
+  display: none;
+}
+
+/* ---- 通用的"被删除"标记 ---- */
+.deleted-marker {
+  color: #999;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ---- 鼠标悬停显示隐藏文字 ---- */
+.reveal-on-hover .hidden-text {
+  color: transparent;
+  background: #333;
+  transition: color 0.3s, background 0.3s;
+  padding: 0 4px;
+}
+
+.reveal-on-hover:hover .hidden-text {
+  color: #cc0000;
+  background: transparent;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 768px) {
+  .container { padding: 0 12px; }
+}

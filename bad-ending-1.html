@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>——</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #000;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Microsoft YaHei','PingFang SC',sans-serif;
+    cursor: none;
+  }
+  .scream-text {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    animation: textFlicker 0.3s infinite;
+  }
+  .scream-text h1 {
+    color: #cc0000;
+    font-size: 60px;
+    text-align: center;
+    text-shadow: 0 0 30px #ff0000, 0 0 60px #cc0000, 0 0 90px #990000;
+    animation: pulse 0.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  @keyframes textFlicker {
+    0%, 100% { opacity: 1; }
+    25% { opacity: 0.6; }
+    50% { opacity: 1; }
+    75% { opacity: 0.3; }
+  }
+  .jumpscare {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 100;
+  }
+  .jumpscare img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .jumpscare.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="scream-text" id="screamText">
+  <h1>你为什么不救我！！！</h1>
+</div>
+
+<div class="jumpscare" id="jumpscare">
+  <img src="assets/images/jumpscare.jpg" alt="...">
+</div>
+
+<script>
+// 3秒后突脸
+setTimeout(function() {
+  document.getElementById('screamText').style.display = 'none';
+  document.getElementById('jumpscare').classList.add('show');
+  // 1.5秒后跳转下一页
+  setTimeout(function() {
+    window.location.href = 'bad-ending-2.html';
+  }, 1500);
+}, 3000);
+</script>
+
+</body>
+</html>

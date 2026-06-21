@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 校徽背景 -->
+  <circle cx="100" cy="100" r="95" fill="#0d2847" stroke="#d4a853" stroke-width="3"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#d4a853" stroke-width="1" opacity="0.5"/>
+  <!-- 海浪 -->
+  <path d="M30 130 Q60 110 80 130 Q100 150 120 130 Q140 110 170 130" stroke="#3b82a0" stroke-width="3" fill="none"/>
+  <path d="M40 145 Q70 125 90 145 Q110 165 130 145 Q150 125 170 145" stroke="#2d6580" stroke-width="2" fill="none"/>
+  <!-- 打开的书本 -->
+  <path d="M70 80 Q100 65 130 80 L130 115 Q100 100 70 115 Z" fill="#d4a853" opacity="0.8"/>
+  <path d="M70 80 Q100 95 130 80" stroke="#f0c060" stroke-width="1" fill="none"/>
+  <!-- 星光/灯塔 -->
+  <polygon points="100,30 103,50 123,53 105,68 112,88 100,78 88,88 95,68 77,53 97,50" fill="#f0c060"/>
+  <!-- 建校年份 -->
+  <text x="100" y="170" text-anchor="middle" fill="#8b949e" font-size="10" font-family="sans-serif">EST. 1985</text>
+  <!-- 校名 -->
+  <text x="100" y="185" text-anchor="middle" fill="#d4a853" font-size="9" font-family="sans-serif">滨海二中心</text>
+</svg>

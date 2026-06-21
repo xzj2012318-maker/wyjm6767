@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>滨海市第二中心小学调查事件</title>
+<link rel="stylesheet" href="/wyjm6767/assets.css/global.css">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Microsoft YaHei','PingFang SC',sans-serif;
+    background: #fff;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  /* 顶部导航 */
+  .top-nav {
+    background: #1a1a1a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #c00;
+  }
+  .top-nav .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .top-nav .nav-brand {
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 12px 20px;
+    background: #c00;
+    white-space: nowrap;
+  }
+  .top-nav a.nav-link {
+    color: #ccc;
+    text-decoration: none;
+    padding: 12px 16px;
+    font-size: 13px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .top-nav a.nav-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    text-decoration: none;
+  }
+
+  .main-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 20px;
+  }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #222;
+    border-left: 4px solid #c00;
+    padding-left: 10px;
+    margin: 30px 0 16px;
+  }
+
+  /* 人物卡片 */
+  .character-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .char-card {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    transition: box-shadow 0.2s;
+  }
+  .char-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .char-card .char-avatar {
+    width: 70px; height: 90px;
+    margin: 0 auto 10px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid #e0e0e0;
+  }
+  .char-card .char-name { font-weight: bold; font-size: 16px; color: #222; }
+  .char-card .char-role { font-size: 12px; color: #c00; margin: 2px 0 8px; }
+  .char-card .char-desc { font-size: 12px; color: #777; line-height: 1.6; }
+
+  /* 调查日志 */
+  .log-entry {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+  }
+  .log-entry .log-date { font-size: 12px; color: #999; margin-bottom: 6px; }
+  .log-entry .log-title { font-weight: bold; font-size: 15px; color: #222; margin-bottom: 6px; }
+  .log-entry .log-text { font-size: 13px; color: #555; line-height: 1.8; }
+  .log-entry .log-author { font-size: 11px; color: #999; margin-top: 6px; }
+
+  /* 学校成员查询 */
+  .member-search-section {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 24px;
+    margin: 20px 0;
+  }
+  .member-search-section .search-desc {
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .member-search-bar {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .member-search-bar input {
+    padding: 10px 16px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    width: 300px;
+  }
+  .member-search-bar input:focus {
+    outline: none;
+    border-color: #1a56b8;
+  }
+  .member-search-bar button {
+    padding: 10px 24px;
+    background: #1a56b8;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .member-search-bar button:hover { background: #144a9e; }
+  .member-result {
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    padding: 16px;
+    min-height: 60px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .member-result .empty { color: #999; text-align: center; font-style: italic; }
+
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #aaa;
+    font-size: 12px;
+    border-top: 1px solid #e0e0e0;
+    margin-top: 40px;
+  }
+
+  /* 结局弹窗 */
+  .ending-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+  }
+  .ending-overlay.show { display: flex; }
+  .ending-dialog {
+    background: #fff;
+    border-radius: 8px;
+    padding: 30px;
+    max-width: 520px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  }
+  .ending-dialog h2 {
+    font-size: 20px;
+    color: #c00;
+    margin-bottom: 16px;
+  }
+  .ending-dialog p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .ending-dialog .btn-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  .ending-dialog .btn-rescue {
+    padding: 12px 32px;
+    background: #c00;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .ending-dialog .btn-rescue:hover { background: #a00; }
+  .ending-dialog .btn-abandon {
+    padding: 12px 32px;
+    background: #ddd;
+    color: #666;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .ending-dialog .btn-abandon:hover { background: #ccc; }
+  .ending-dialog .btn-single {
+    padding: 12px 40px;
+    background: #c00;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .final-scene {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 10001;
+    background-size: cover;
+    background-position: center;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .final-scene.show { display: flex; }
+  .final-scene .story-text {
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding: 30px 24px;
+    width: 100%;
+    max-height: 50%;
+    overflow-y: auto;
+    font-size: 15px;
+    line-height: 2;
+    text-align: center;
+  }
+  .final-scene .ending-complete {
+    color: #f0c060;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 16px;
+    animation: glowPulse 2s infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 10px rgba(240,192,96,0.5); }
+    50% { text-shadow: 0 0 30px rgba(240,192,96,1); }
+  }
+
+  @media (max-width: 700px) {
+    .character-grid, .endings-grid { grid-template-columns: 1fr; }
+    .top-nav .nav-inner { justify-content: center; }
+    .member-search-bar input { width: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="top-nav">
+  <div class="nav-inner">
+    <span class="nav-brand">🏠 调查室</span>
+    <a href="school/index.html" class="nav-link" target="_blank">🏫 学校官网</a>
+    <a href="forum/index.html" class="nav-link" target="_blank">💬 学校论坛</a>
+    <a href="news/index.html" class="nav-link" target="_blank">📰 滨海新闻</a>
+    <a href="newspaper/index.html" class="nav-link" target="_blank">📜 校报档案馆</a>
+    <a href="xiaohai/index.html" class="nav-link" target="_blank">🎨 徐子涵主页</a>
+    <a href="investigator/timeline.html" class="nav-link">📅 时间线</a>
+  </div>
+</nav>
+
+<div class="main-container">
+
+  <!-- ====== 板块一：调查小组成员 ====== -->
+  <div class="section-title">👥 调查小组成员</div>
+  <div class="character-grid">
+    <div class="char-card">
+      <div class="char-avatar" style="width:90px;height:110px;">
+        <img src="assets/images/yuejie.jpg" alt="月姐" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="char-name">月姐</div>
+      <div class="char-role">调查小组发起人</div>
+      <div class="char-desc">徐子涵的同班好友。得知子涵失踪后第一个察觉到不对劲，号召两位好友组建调查小组。性格果敢，行动力强。</div>
+    </div>
+
+    <div class="char-card">
+      <div class="char-avatar" style="width:90px;height:110px;">
+        <img src="assets/images/wangdapangzi.jpg" alt="王大胖子" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="char-name">王大胖子</div>
+      <div class="char-role">调查小组力量担当</div>
+      <div class="char-desc">徐子涵的铁哥们。个子大、力气大，性格善良讲义气。拥有"绝对力量"——翻墙搬东西不在话下。</div>
+    </div>
+
+    <div class="char-card">
+      <div class="char-avatar" style="width:90px;height:110px;">
+        <img src="assets/images/liguifu.jpg" alt="李富贵" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="char-name">李富贵</div>
+      <div class="char-role">调查小组大脑</div>
+      <div class="char-desc">班级"推理大神"，思维缜密，善于从细节中发现逻辑漏洞。负责整理线索、分析矛盾。话不多但每句都切中要害。</div>
+    </div>
+  </div>
+
+  <!-- ====== 板块二：调查日志 ====== -->
+  <div class="section-title">📋 调查日志</div>
+  <div id="logArea">
+    <div id="logPlaceholder" style="text-align:center;padding:30px;color:#999;font-size:13px;background:#fafafa;border:1px dashed #e0e0e0;border-radius:4px;">
+      📝 尚未发现任何线索。请先浏览相关网站进行调查。
+    </div>
+    <div class="log-entry" id="log1" style="display:none;">
+      <div class="log-date">2024年3月17日 · 周日</div>
+      <div class="log-title">月姐：子涵不见了</div>
+      <div class="log-text">今天才知道子涵15号放学后就没回家。学校说在配合警方调查，但新闻说他是"放学后正常离开校门"——子涵每天放学都和我一起走到校门口再分开，15号那天他没有来找我。我去问了王大胖子和李富贵，我们都觉得不正常。决定自己查。</div>
+      <div class="log-author">—— 记录人：月姐</div>
+    </div>
+    <div class="log-entry" id="log2" style="display:none;">
+      <div class="log-date">2024年3月18日 · 周一</div>
+      <div class="log-title">李富贵：新闻有鬼</div>
+      <div class="log-text">我把3月16日和3月22日的两篇新闻对比。16号报道说"目击者看到孩子往天台方向走"，22号学校公告却说"放学后正常离开校门"。两篇时间线对不上。22号找回公告只有三段话，无家长采访，无警方确认，编辑名字在网站其他地方不存在。这不是正常的新闻。</div>
+      <div class="log-author">—— 记录人：李富贵</div>
+    </div>
+    <div class="log-entry" id="log3" style="display:none;">
+      <div class="log-date">2024年3月19日 · 周二</div>
+      <div class="log-title">王大胖子：学校网站不对劲</div>
+      <div class="log-text">我翻了一遍学校官网。大事记那一页，2003到2010年之间是空白的——前后都有内容，就中间七年什么都没有。教职工名单好几个老师照片裂了，名字被涂掉。新校长王建国去年9月来，一来就开始"管道维修"。子涵就是修管道那段时间被选进资优生计划的。</div>
+      <div class="log-author">—— 记录人：王大胖子</div>
+    </div>
+    <div class="log-entry" id="log4" style="display:none;">
+      <div class="log-date">2024年3月20日 · 周三</div>
+      <div class="log-title">月姐：论坛上的秘密</div>
+      <div class="log-text">学校论坛上找到帖子——有人问学校是不是发生了灵异事件。只有三条回复，但显示99+帖子数。第四条回复被管理员删了，回复的人叫"云端的鱼"："这是第二次了。上一次是2010年。陈老师没有离开，她还在那里。"我查了——陈素云，2010年失踪的美术老师。</div>
+      <div class="log-author">—— 记录人：月姐</div>
+    </div>
+    <div class="log-entry" id="log5" style="display:none;">
+      <div class="log-date">2024年3月21日 · 周四</div>
+      <div class="log-title">李富贵：拼图开始成形</div>
+      <div class="log-text">翻遍校报档案馆。关键发现：①2009年11月和2010年3月校报都"档案损坏"——恰好是陈素云开始调查和事故发生的时间。②2010年4月陈素云纪念文章被大量涂黑。③2005、2007、2010、2024年——四个不同学生画出同一个扭曲圆形符号。子涵是最后一个。</div>
+      <div class="log-author">—— 记录人：李富贵</div>
+    </div>
+    <div class="log-entry" id="log6" style="display:none;">
+      <div class="log-date">2024年3月22日 · 周五</div>
+      <div class="log-title">月姐：子涵的主页有东西</div>
+      <div class="log-text">子涵的Neocities主页——他一定在上面留了东西。翻了他的日记和画作，最后一幅画《门》里藏了隐藏链接。点进去是子涵的调查笔记。他什么都查到了！地下设施地图、"深潮计划"、陈素云的事——他甚至知道王建国就是重启实验的人。最后一篇日记："门在等我。明天放学后我要去观测台。"子涵不是"失踪"的，他是自己去的。</div>
+      <div class="log-author">—— 记录人：月姐</div>
+    </div>
+    <div class="log-entry" id="log7" style="display:none;">
+      <div class="log-date">2024年3月23日 · 周六</div>
+      <div class="log-title">三人讨论：真相与下一步</div>
+      <div class="log-text">我们把所有线索拼在一起：「深潮计划」——2003年启动的超感知儿童实验，2010年失控被掩盖为"燃气泄漏"，2023年王建国到任后秘密重启。子涵走进了那道"门"。现在的问题是：我们该怎么办？我们需要一个计划。</div>
+      <div class="log-author">—— 记录人：李富贵</div>
+    </div>
+  </div>
+
+  <!-- ====== 板块三：学校成员查询 ====== -->
+  <div class="section-title">🔍 学校成员查询</div>
+  <div class="member-search-section">
+    <p class="search-desc">这里是全校同学的个人简介查询处，欢迎查询各位的孩子。</p>
+    <div class="member-search-bar">
+      <input type="text" id="memberSearchInput" placeholder="请输入学生姓名..." onkeydown="if(event.key==='Enter')searchMember()">
+      <button onclick="searchMember()">查询</button>
+    </div>
+    <div class="member-result" id="memberResult">
+      <div class="empty">请输入姓名进行查询</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  滨海市第二中心小学调查事件 · 调查小组工作记录<br>
+  本网站内容纯属虚构，如有雷同纯属巧合
+</footer>
+
+<!-- 学校成员查询脚本 -->
+<script>
+const MEMBER_DATA = {
+  '徐子涵': { type: 'notfound', text: '该学生不存在。' },
+  '月姐': {
+    type: 'found',
+    name: '月姐',
+    text: '三好学生，品学兼优，乐于助人。体育成绩极好，曾在滨海市运动会实心球项目投出<span style="color:#c00;">20米</span>，一举拿下滨海市实心球单项纪录。'
+  },
+  '王大胖子': {
+    type: 'found',
+    name: '王大胖子',
+    text: '性格善良，为人老实憨厚，喜欢吃食物，小卖部食品最佳享用者。经常偷偷帮同学们带东西，被同学尊称<span style="color:#c00;">"我不是食神"</span>。'
+  },
+  '李富贵': {
+    type: 'found',
+    name: '李富贵',
+    text: '头脑灵活，喜好运动，调皮捣蛋。曾在一场足球比赛时连续盘带过人，一口气过了5人后挑射破门。后来学校一直流传着这段传说，同学和队友都戏称他为<span style="color:#c00;">"滨海市梅西"</span>。'
+  }
+};
+
+function searchMember() {
+  const query = document.getElementById('memberSearchInput').value.trim();
+  const resultDiv = document.getElementById('memberResult');
+
+  if (!query) {
+    resultDiv.innerHTML = '<div class="empty">请输入姓名进行查询</div>';
+    return;
+  }
+
+  // 模糊匹配
+  let matched = null;
+  for (const [key, data] of Object.entries(MEMBER_DATA)) {
+    if (key.includes(query) || query.includes(key)) {
+      matched = data;
+      break;
+    }
+  }
+
+  if (!matched) {
+    resultDiv.innerHTML = '<div class="empty">未找到该学生的信息，请检查姓名是否正确。</div>';
+    return;
+  }
+
+  if (matched.type === 'notfound') {
+    resultDiv.innerHTML = '<div style="color:#c00;font-weight:bold;text-align:center;">⚠ ' + matched.text + '</div>';
+  } else {
+    resultDiv.innerHTML = `
+      <div style="font-weight:bold;font-size:15px;margin-bottom:6px;">${matched.name}</div>
+      <div style="color:#555;">${matched.text}</div>
+    `;
+  }
+}
+</script>
+
+
+<!-- 调查日志门控 -->
+<script>
+(function logGate() {
+  function checkLogs() {
+    var clues = [];
+    try {
+      clues = JSON.parse(localStorage.getItem('binhai_investigation_clues') || '[]');
+    } catch(e) { clues = []; }
+
+    var placeholder = document.getElementById('logPlaceholder');
+
+    // 只显示已解锁的日志
+    var hasClue = {};
+    clues.forEach(function(c) { hasClue[c] = true; });
+
+    var anyShown = false;
+
+    if (hasClue['news_contradiction']) {
+      document.getElementById('log1').style.display = ''; anyShown = true;
+      document.getElementById('log2').style.display = ''; anyShown = true;
+    }
+    if (hasClue['school_history_gap'] || hasClue['staff_disappeared'] || hasClue['wang_principal']) {
+      document.getElementById('log3').style.display = ''; anyShown = true;
+    }
+    if (hasClue['deleted_posts']) {
+      document.getElementById('log4').style.display = ''; anyShown = true;
+    }
+    if (hasClue['teacher_chen'] || hasClue['symbol_pattern']) {
+      document.getElementById('log5').style.display = ''; anyShown = true;
+    }
+    if (hasClue['xiaohai_diary'] || hasClue['xiaohai_secret_note']) {
+      document.getElementById('log6').style.display = ''; anyShown = true;
+    }
+    if (hasClue['xiaohai_secret_note']) {
+      document.getElementById('log7').style.display = ''; anyShown = true;
+    }
+
+    // 占位符
+    if (anyShown) {
+      placeholder.style.display = 'none';
+    } else {
+      placeholder.style.display = '';
+    }
+  }
+  checkLogs();
+  setInterval(checkLogs, 2000);
+})();
+</script>
+
+
+<!-- 背景音乐 -->
+<audio id="bgMusic" loop preload="auto" style="display:none;" src="assets/audio/bgm2.mp3"></audio>
+
+<!-- ====== 结局弹窗 ====== -->
+
+<!-- 求救对话框 -->
+<div class="ending-overlay" id="rescueDialog">
+  <div class="ending-dialog">
+    <h2>🆘 快来救我！！！！</h2>
+    <p>子涵的声音在你脑海中响起……</p>
+    <div class="btn-group">
+      <button class="btn-rescue" onclick="chooseRescue()">🆘 救助</button>
+      <button class="btn-abandon" onclick="chooseAbandon()">🚫 不救</button>
+    </div>
+  </div>
+</div>
+
+<!-- 选择行动方案 -->
+<div class="ending-overlay" id="choiceDialog">
+  <div class="ending-dialog">
+    <h2>⚡ 选择行动方案</h2>
+    <p>调查小组必须做出决定——怎样才能救出子涵？</p>
+    <div class="btn-group">
+      <button class="btn-rescue" onclick="choosePlan()">📁 选举大会举报</button>
+      <button class="btn-abandon" onclick="choosePolice()">🚔 愤然报警</button>
+    </div>
+  </div>
+</div>
+
+<!-- 子涵画作提示弹窗 -->
+<div class="ending-overlay" id="drawingHintOverlay">
+  <div class="ending-dialog">
+    <h2>🎨 调查接近尾声</h2>
+    <p style="font-size:14px;color:#444;line-height:1.8;margin-bottom:20px;">线索已基本整理完毕，但似乎还缺了最关键的一块。<br>去<strong style="color:#c00;">子涵的画室</strong>看看他的画作——最后一幅画也许藏着什么。</p>
+    <div class="btn-group">
+      <button class="btn-rescue" onclick="goToDrawings()">🖼️ 前往子涵画室</button>
+      <button class="btn-abandon" onclick="document.getElementById('drawingHintOverlay').classList.remove('show')">稍后再说</button>
+    </div>
+  </div>
+</div>
+
+<!-- USB确认弹窗 -->
+<div class="ending-overlay" id="usbDialog">
+  <div class="ending-dialog">
+    <h2>💾 是否将数据装进U盘？</h2>
+    <p>李富贵已经把所有证据整理好了。只需要一个U盘。</p>
+    <div class="btn-group">
+      <button class="btn-single" onclick="loadUSB()">是</button>
+    </div>
+  </div>
+</div>
+
+<!-- 最终场景 -->
+<div class="final-scene" id="finalScene" style="background-image:url('assets/images/election-bg.jpg');">
+  <div class="story-text" id="storyText"></div>
+</div>
+
+<script>
+// 音乐控制
+function startBGM() {
+  var audio = document.getElementById('bgMusic');
+  if (!audio) return;
+  audio.load();
+  audio.currentTime = 0;
+  audio.play().catch(function(e) {
+    console.log('BGM播放失败:', e.message);
+  });
+}
+
+(function endingTrigger() {
+  var triggered = false;
+  var pendingRescue = false;
+
+  function watchSecret() {
+    if (triggered) return;
+    try {
+      var clues = JSON.parse(localStorage.getItem('binhai_investigation_clues') || '[]');
+      if (clues.includes('xiaohai_secret_note')) {
+        triggered = true;
+        pendingRescue = true;
+        // 不立即弹窗，等玩家回到调查室
+        tryShowRescue();
+      }
+    } catch(e) {}
+  }
+
+  function tryShowRescue() {
+    if (!pendingRescue) return;
+    // 页面不可见（玩家在其他标签页），延后再试
+    if (document.hidden) return;
+    pendingRescue = false;
+    setTimeout(function() {
+      document.getElementById('rescueDialog').classList.add('show');
+    }, 5000);
+  }
+
+  // 玩家从其他页面切回调查室时触发
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) tryShowRescue();
+  });
+
+  watchSecret();
+  setInterval(watchSecret, 2000);
+})();
+
+// 画作提示触发器：除 secret_note 外所有线索集齐时弹出
+(function drawingHintTrigger() {
+  var shown = false;
+  function watch() {
+    if (shown) return;
+    try {
+      var clues = JSON.parse(localStorage.getItem('binhai_investigation_clues') || '[]');
+      // 已有10条线索且最后一条 secret_note 未发现
+      if (clues.length >= 10 && clues.indexOf('xiaohai_secret_note') === -1) {
+        shown = true;
+        setTimeout(function() {
+          document.getElementById('drawingHintOverlay').classList.add('show');
+        }, 2500);
+      }
+    } catch(e) {}
+  }
+  watch();
+  setInterval(watch, 2000);
+})();
+
+function chooseRescue() {
+  document.getElementById('rescueDialog').classList.remove('show');
+  setTimeout(function() {
+    document.getElementById('choiceDialog').classList.add('show');
+  }, 400);
+}
+
+function chooseAbandon() {
+  window.location.href = 'bad-ending-1.html';
+}
+
+function goToDrawings() {
+  window.open('xiaohai/drawings.html', '_blank');
+  document.getElementById('drawingHintOverlay').classList.remove('show');
+}
+
+function choosePlan() {
+  document.getElementById('choiceDialog').classList.remove('show');
+
+  // 弹出李富贵的计划叙述
+  setTimeout(function() {
+    var planDialog = document.createElement('div');
+    planDialog.className = 'ending-overlay show';
+    planDialog.innerHTML = `
+      <div class="ending-dialog">
+        <h2>💡 李富贵的计划</h2>
+        <p style="text-align:left;font-size:13px;">李富贵突然想到："下周一就是全国优秀校长模范大使的选举，这对于王建国来说异常重要，他绝对会参加。我们利用装满数据的U盘偷偷替换掉大会上所用的U盘，这样所有的恶行就全部解开了，子涵也能获救了！"</p>
+        <button class="btn-single" id="planNextBtn">继续</button>
+      </div>`;
+    document.body.appendChild(planDialog);
+    document.getElementById('planNextBtn').onclick = function() {
+      planDialog.remove();
+      document.getElementById('usbDialog').classList.add('show');
+    };
+  }, 500);
+}
+
+function choosePolice() {
+  window.location.href = 'bad-ending-3.html';
+}
+
+function loadUSB() {
+  document.getElementById('usbDialog').classList.remove('show');
+  startBGM();
+  var scene = document.getElementById('finalScene');
+  var text = document.getElementById('storyText');
+
+  // 分步显示故事
+  var steps = [
+    '💾 数据已装入U盘……',
+    '📅 到了全国优秀校长选举的日子。',
+    '🏃 我们趁保安不备溜了进来，急忙赶往会场。',
+    '👔 工作人员看见我们的服装，以为是来给校长颁奖的，就没多问。',
+    '💻 我们趁工作人员不注意，替换掉了插在电脑上的U盘——这个U盘已经被李富贵远程植入了能控制电脑的病毒。',
+    '🎤 大会开始了。主持人刚打开电脑，李富贵就利用远程播放了王建国干的恶行。',
+    '😱 场下人员一片哗然！王建国也蒙了。',
+    '🚔 教育局的相关人员大声叫来保安并报了警。',
+    '',
+    '📰 转天，新闻上播出了一则新闻：',
+    '"滨海市第二中心小学原校长王建国现已被逮捕，判处10年有期徒刑。学校因此也被查封，被关的孩子们也被解救出来。"',
+    '',
+    '我们找到了徐子涵。可惜，子涵的记忆早已被抹除……',
+    '我们三人相互一笑，抓起子涵的手说：',
+    '"我们是你的新朋友，请多关照！"',
+    '',
+    '<div class="ending-complete">🎉 恭喜您通关！触发了好结局 🎉</div>'
+  ];
+
+  scene.classList.add('show');
+  text.innerHTML = '';
+  var i = 0;
+  function showStep() {
+    if (i < steps.length) {
+      text.innerHTML += '<p>' + steps[i] + '</p>';
+      text.scrollTop = text.scrollHeight;
+      i++;
+      setTimeout(showStep, i === steps.length ? 500 : 1800);
+    }
+  }
+  showStep();
+}
+</script>
+
+</body>
+</html>

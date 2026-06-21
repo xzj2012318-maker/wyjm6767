@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>子涵的画匣子 - 欢迎光临！</title>
+<link rel="stylesheet" href="../assets/css/global.css">
+<link rel="stylesheet" href="../assets/css/xiaohai.css">
+<script src="../assets/js/main.js" defer></script>
+<style>
+  /* 滚动字幕一闪而过 */
+  .hidden-marquee {
+    background: #ff4444;
+    color: #fff;
+    padding: 4px 0;
+    font-size: 13px;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+    position: relative;
+  }
+  .hidden-marquee.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- ⚠ 极短暂的求救字幕 -->
+<div class="hidden-marquee" id="emergencyMarquee">
+  如果你看到这个，帮帮我。如果你看到这个，帮帮我。如果你看到这个，帮帮我。如果你看到这个，帮帮我。
+</div>
+
+<div class="xiaohai-banner">
+  <h1>🌟 子涵的画匣子 🌟</h1>
+  <div class="subtitle">🎨 一个喜欢画画的小学生 🎨</div>
+</div>
+
+<nav class="xiaohai-nav">
+  <a href="index.html" class="active">🏠 主页</a>
+  <a href="diary.html">📖 日记</a>
+  <a href="drawings.html">🖼️ 画作</a>
+</nav>
+
+<div class="container">
+  <div class="xiaohai-content" data-clue="xiaohai_diary">
+
+    <!-- 个人介绍 -->
+    <div class="profile-card">
+      <div class="avatar" style="width:120px;height:150px;background:#f5f0e8;border-radius:8px;overflow:hidden;border:3px solid #e8d8c0;margin:0 auto 12px;">
+        <svg viewBox="0 0 120 150" width="120" height="150">
+          <rect width="120" height="150" fill="#e8e0d5"/>
+          <ellipse cx="60" cy="35" rx="45" ry="40" fill="#2a1a10"/>
+          <ellipse cx="60" cy="28" rx="42" ry="35" fill="#3a2a18"/>
+          <ellipse cx="50" cy="50" rx="25" ry="12" fill="#2a1a10"/>
+          <ellipse cx="72" cy="48" rx="22" ry="10" fill="#3a2a18"/>
+          <ellipse cx="60" cy="60" rx="30" ry="34" fill="#f5dcc0"/>
+          <line x1="42" y1="50" x2="50" y2="48" stroke="#3a2010" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="70" y1="48" x2="78" y2="50" stroke="#3a2010" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="48" cy="56" rx="7" ry="6" fill="#fff"/>
+          <ellipse cx="72" cy="56" rx="7" ry="6" fill="#fff"/>
+          <circle cx="49" cy="57" r="3.5" fill="#2a1508"/>
+          <circle cx="73" cy="57" r="3.5" fill="#2a1508"/>
+          <circle cx="50" cy="56" r="1.2" fill="#fff"/>
+          <circle cx="74" cy="56" r="1.2" fill="#fff"/>
+          <ellipse cx="60" cy="66" rx="3" ry="2.5" fill="#e0c0a0"/>
+          <path d="M53 74 Q60 80 67 74" stroke="#c08070" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="30" cy="58" rx="5" ry="9" fill="#f0d8b8"/>
+          <ellipse cx="90" cy="58" rx="5" ry="9" fill="#f0d8b8"/>
+          <path d="M35 92 L60 105 L85 92" fill="#8b1a1a" stroke="#6b1010" stroke-width="1"/>
+          <rect x="30" y="92" width="60" height="58" fill="#a02d2d" rx="3"/>
+          <path d="M50 95 L60 115 L35 130" fill="#cc0000" opacity="0.8"/>
+        </svg>
+      </div>
+      <h2 style="font-size:20px; color:#e07b30; margin:8px 0;">徐子涵</h2>
+      <div class="status status--online">最后在线：2024年3月15日</div>
+      <p style="color:#777; font-size:14px; margin-top:8px;">
+        滨海市第二中心小学 · 五年级三班<br>
+        喜欢画画、看星星、和好朋友一起玩
+      </p>
+    </div>
+
+    <!-- 近期动态 -->
+    <div style="margin-top:24px;">
+      <h3 style="border-bottom:2px solid #ffd89b; padding-bottom:6px; color:#e07b30;">📝 近期动态</h3>
+
+      <div style="padding:12px; border-bottom:1px dashed #f0d8c0;">
+        <div style="font-size:12px; color:#999;">3月15日</div>
+        <div>今天放学后要去观测台那边写生。王老师说那里的光线特别好。</div>
+      </div>
+      <div style="padding:12px; border-bottom:1px dashed #f0d8c0;">
+        <div style="font-size:12px; color:#999;">3月14日</div>
+        <div>画了一幅新画。不知道为什么，<span class="text-red">最近总是梦见同一个地方</span>。那里很暗，但是有一道光。</div>
+      </div>
+      <div style="padding:12px; border-bottom:1px dashed #f0d8c0;">
+        <div style="font-size:12px; color:#999;">3月10日</div>
+        <div>入选了资优生计划！可以多上美术课了。不过<span style="color:#888;">上课的地方有点奇怪</span>。</div>
+      </div>
+      <div style="padding:12px;">
+        <div style="font-size:12px; color:#999;">3月1日</div>
+        <div>开学啦！这学期要做一本自己的画册。</div>
+      </div>
+    </div>
+
+    <!-- 友情链接 -->
+    <div style="margin-top:24px; padding:16px; background:#fffef5; border-radius:8px; border:1px solid #f0e0c0;">
+      <h4 style="color:#e07b30; margin-bottom:8px;">🔗 我的链接</h4>
+      <div style="font-size:13px;">
+        <a href="../school/index.html" target="_blank">🏫 我们学校官网</a><br>
+        <a href="../forum/index.html" target="_blank">💬 学校论坛</a><br>
+        <a href="#">⭐ 好朋友小明的主页</a> <span style="color:#999; font-size:11px;">（链接失效）</span><br>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // 极短的求救字幕效果——随机短暂出现
+  (function() {
+    const marquee = document.getElementById('emergencyMarquee');
+    function flashMarquee() {
+      // 随机决定是否显示
+      if (Math.random() < 0.3) {
+        marquee.classList.add('show');
+        // 只显示0.5-1.5秒
+        const duration = 500 + Math.random() * 1000;
+        setTimeout(() => {
+          marquee.classList.remove('show');
+        }, duration);
+      }
+      // 下次出现时间：30-120秒后
+      const nextTime = 30000 + Math.random() * 90000;
+      setTimeout(flashMarquee, nextTime);
+    }
+    // 首次可能在10秒后出现
+    setTimeout(flashMarquee, 10000);
+  })();
+</script>
+
+</body>
+</html>

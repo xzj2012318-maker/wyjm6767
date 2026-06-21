@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>滨海新闻在线 - 立足滨海，服务民生</title>
+<link rel="stylesheet" href="../assets/css/global.css">
+<link rel="stylesheet" href="../assets/css/news.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<!-- 顶部条 -->
+<div class="news-topbar">
+  <div class="container">
+    <div class="topbar-links">
+      <span>2024年3月25日 星期一</span>
+      <a href="#" style="margin-left:20px;">手机版</a>
+      <a href="#">客户端</a>
+      <a href="#">微博</a>
+    </div>
+  </div>
+</div>
+
+<!-- 头部 -->
+<div class="news-header">
+  <div class="container">
+    <span class="news-logo">滨海新闻在线</span>
+    <span class="news-logo-sub">BINHAI NEWS ONLINE</span>
+    <span style="color:#999; font-size:12px; margin-left:12px;">| 鲁新网备2024XXXX号</span>
+    <div class="header-search">
+      <input type="text" id="newsSearchInput" placeholder="搜索新闻...">
+      <button onclick="doNewsSearch()">搜索</button>
+    </div>
+  </div>
+</div>
+
+<!-- 导航 -->
+<div class="news-nav">
+  <div class="container">
+    <a href="#" class="active">首页</a>
+    <a href="#">本地</a>
+    <a href="#">教育</a>
+    <a href="#">社会</a>
+    <a href="#">民生</a>
+    <a href="#">法治</a>
+    <a href="#">档案</a>
+  </div>
+</div>
+
+<!-- 主体 -->
+<div class="container">
+  <div class="news-layout">
+
+    <!-- 左栏-新闻列表 -->
+    <div class="news-main">
+
+      <!-- 头条 -->
+      <div class="news-list-item" data-clue="news_contradiction">
+        <div class="news-thumb" style="background:#f0e0d0; display:flex; align-items:center; justify-content:center; font-size:40px;">🏫</div>
+        <div class="news-info">
+          <h3><a href="article-found.html" style="color:#cc0000;">滨海二中心小学走失学生已安全找回</a></h3>
+          <div class="news-summary">校方发布公告称走失学生已于今日安全找回，目前身体状况良好。家长方面暂未对此作出回应。</div>
+          <div class="news-meta">2024-03-22 · 来源：本站 · 编辑：张明 · 阅读：12,847</div>
+        </div>
+      </div>
+
+      <!-- 失踪报道 -->
+      <div class="news-list-item" data-clue="news_contradiction">
+        <div class="news-thumb" style="background:#f0e0d0; display:flex; align-items:center; justify-content:center; font-size:40px;">🔍</div>
+        <div class="news-info">
+          <h3><a href="article-missing.html">滨海二中心小学一名五年级学生放学后失踪</a></h3>
+          <div class="news-summary">3月15日下午，滨海市第二中心小学一名11岁男童在放学后与家人失去联系。警方已介入调查。</div>
+          <div class="news-meta">2024-03-16 · 来源：本站 · 编辑：李明华 · 阅读：35,621</div>
+        </div>
+      </div>
+
+      <!-- 其他头条 -->
+      <div class="news-list-item">
+        <div class="news-thumb" style="background:#e8e8f0;"></div>
+        <div class="news-info">
+          <h3><a href="#">滨海市启动校园安全专项检查行动</a></h3>
+          <div class="news-summary">市教育局联合公安部门开展为期一个月的校园安全大检查。</div>
+          <div class="news-meta">2024-03-20 · 教育 · 阅读：3,210</div>
+        </div>
+      </div>
+
+      <div class="news-list-item">
+        <div class="news-thumb" style="background:#e8e8f0;"></div>
+        <div class="news-info">
+          <h3><a href="#">老城区管道改造工程持续推进</a></h3>
+          <div class="news-summary">包括滨海二中心小学在内的多所老城区学校将进行地下管网升级。</div>
+          <div class="news-meta">2024-03-10 · 民生 · 阅读：1,892</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 右栏-侧边栏 -->
+    <div class="news-sidebar">
+
+      <!-- 热门搜索 -->
+      <div class="sidebar-card">
+        <h4>热门搜索</h4>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span style="background:#f0f0f0; padding:4px 10px; border-radius:12px; font-size:12px;">校园安全</span>
+          <span style="background:#ffe0e0; padding:4px 10px; border-radius:12px; font-size:12px;">第二中心小学</span>
+          <span style="background:#f0f0f0; padding:4px 10px; border-radius:12px; font-size:12px;">走失学生</span>
+          <span style="background:#f0f0f0; padding:4px 10px; border-radius:12px; font-size:12px;">资优生</span>
+          <span style="background:#f0f0f0; padding:4px 10px; border-radius:12px; font-size:12px;">管道改造</span>
+        </div>
+      </div>
+
+      <!-- 热点排行 -->
+      <div class="sidebar-card">
+        <h4>24小时热点</h4>
+        <ul class="hot-list">
+          <li><span class="hot-num">1</span><a href="article-missing.html">二中心小学学生失踪事件追踪</a></li>
+          <li><span class="hot-num">2</span><a href="article-found.html">走失学生已安全找回</a></li>
+          <li><span class="hot-num">3</span><a href="#">滨海首届海洋文化节开幕</a></li>
+          <li><span class="hot-num" style="background:#999;">4</span><a href="#">春季传染病防控通知</a></li>
+          <li><span class="hot-num" style="background:#999;">5</span><a href="#">老城区改造最新进展</a></li>
+        </ul>
+      </div>
+
+      <!-- 历史档案入口 -->
+      <div class="sidebar-card" style="background:#fafaf5;">
+        <h4>📰 <a href="archives-2003.html" style="color:#333;">新闻档案</a></h4>
+        <p style="font-size:12px; color:#888;">浏览历史报道：</p>
+        <div style="font-size:12px; line-height:2;">
+          <a href="archives-2003.html">· 2003年 - 人防工程建设专题</a><br>
+          <a href="archives-2010.html">· 2010年 - 燃气泄漏事故报道</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="news-footer">
+  <div class="container">
+    <p>Copyright © 2024 滨海新闻在线 binhai.news.cn</p>
+    <p>鲁ICP备2024XXXXXXXX号-3 &nbsp;|&nbsp; 互联网新闻信息服务许可证：XXXXXXXXXX</p>
+    <p>本网站所有内容均为模拟虚构，如有雷同纯属巧合。</p>
+  </div>
+</div>
+
+
+<!-- 人防工程触发 - 红色背景遮罩 -->
+<div id="alertOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(180,0,0,0.92); z-index:9999; justify-content:center; align-items:center;">
+  <div style="text-align:center; color:#fff; padding:30px;">
+    <div style="font-size:60px; margin-bottom:20px;">⚠</div>
+    <div style="font-size:20px; font-weight:bold; margin-bottom:16px;">检测到敏感关键词</div>
+    <div style="font-size:14px; color:#ffcccc; margin-bottom:30px;">以下搜索结果已根据相关法规进行限制显示</div>
+    <div style="background:rgba(0,0,0,0.4); padding:20px; border-radius:6px; max-width:500px; margin:0 auto; text-align:left;">
+      <div style="color:#ff8888; font-size:12px; margin-bottom:8px;">🔒 找到 1 条受限结果</div>
+      <div style="padding:12px; background:rgba(255,255,255,0.05); border-radius:4px; cursor:pointer;" onclick="showPasswordPrompt()">
+        <div style="color:#ffcccc; font-size:14px; font-weight:bold;">[机密] 滨海市第二中心小学人防工程——2003年项目档案</div>
+        <div style="color:#ffaaaa; font-size:11px; margin-top:4px;">访问级别：机密 · 点击查看</div>
+      </div>
+    </div>
+    <button onclick="closeAlert()" style="margin-top:24px; padding:8px 30px; background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:4px; cursor:pointer; font-family:inherit;">关闭</button>
+  </div>
+</div>
+
+<!-- 密码弹窗 -->
+<div id="passwordModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:10000; justify-content:center; align-items:center;">
+  <div style="background:#111; border:2px solid #c00; padding:30px; border-radius:6px; text-align:center; max-width:400px;">
+    <div style="color:#c00; font-size:18px; font-weight:bold; margin-bottom:16px;">🔒 机密文件 - 需要访问密码</div>
+    <input type="password" id="secretPassword" placeholder="请输入访问密码" style="width:100%; padding:10px; border:1px solid #444; background:#000; color:#fff; font-family:inherit; font-size:14px; text-align:center; letter-spacing:4px; border-radius:4px; margin-bottom:12px;" onkeydown="if(event.key==='Enter')checkPassword()">
+    <div style="display:flex; gap:8px; justify-content:center;">
+      <button onclick="checkPassword()" style="padding:8px 24px; background:#c00; color:#fff; border:none; border-radius:4px; cursor:pointer; font-family:inherit;">确认</button>
+      <button onclick="closePasswordModal()" style="padding:8px 24px; background:transparent; color:#888; border:1px solid #444; border-radius:4px; cursor:pointer; font-family:inherit;">取消</button>
+    </div>
+    <div id="passwordError" style="color:#ff4444; font-size:12px; margin-top:8px; display:none;">密码错误，请重试。</div>
+  </div>
+</div>
+
+<script>
+function doNewsSearch() {
+  const query = document.getElementById('newsSearchInput').value.trim();
+  if (!query) return;
+
+  // 检测"人防工程"——触发红色背景
+  if (query === '人防工程' || query.includes('人防工程')) {
+    document.getElementById('alertOverlay').style.display = 'flex';
+    return;
+  }
+
+  const mainArea = document.querySelector('.news-main');
+  const sidebar = document.querySelector('.news-sidebar');
+
+  // 搜索"失踪"
+  if (query === '失踪' || query.includes('失踪')) {
+    mainArea.innerHTML = `
+      <div class="article-detail" style="padding:20px;">
+        <h1 class="article-title" style="font-size:20px;">🔍 搜索"${query}"——找到 3 条结果</h1>
+        <div style="margin-top:20px;">
+          <div class="search-result-item" style="border-bottom:1px solid #eee;padding:12px 0;">
+            <div class="result-preview" style="font-size:14px;color:#333;cursor:pointer;" ondblclick="this.nextElementSibling.style.display='block';this.style.display='none'">
+              📰 滨海二中心小学一名五年级学生放学后失踪 —— <span style="color:#999;">双击查看全文</span>
+            </div>
+            <div class="result-full" style="display:none;font-size:14px;line-height:1.9;color:#444;padding:8px 0;">
+              <p style="text-indent:2em;margin-bottom:8px;">3月15日下午，滨海市第二中心小学一名11岁男童在放学后与家人失去联系。据悉该学生为"资优生辅导计划"成员。目击者称当天放学后曾看到该学生往教学楼顶层天台方向走去。校方称监控显示其"正常离开校门"，但拒绝公开监控录像。</p>
+              <a href="article-missing.html" style="color:#1a56b8;font-size:13px;">→ 查看完整报道</a>
+            </div>
+          </div>
+          <div class="search-result-item" style="border-bottom:1px solid #eee;padding:12px 0;">
+            <div class="result-preview" style="font-size:14px;color:#333;cursor:pointer;" ondblclick="this.nextElementSibling.style.display='block';this.style.display='none'">
+              📋 学校公告：关于我校走失学生已安全找回 —— <span style="color:#999;">双击查看全文</span>
+            </div>
+            <div class="result-full" style="display:none;font-size:14px;line-height:1.9;color:#444;padding:8px 0;">
+              <p style="text-indent:2em;margin-bottom:8px;">校方3月22日发布公告称走失学生已安全找回。全文仅三段，无家长采访，无警方确认信息。编辑名字在网站其他地方不存在。此公告与家长在社交媒体上的说法存在矛盾。</p>
+              <a href="article-found.html" style="color:#1a56b8;font-size:13px;">→ 查看完整报道</a>
+            </div>
+          </div>
+          <div class="search-result-item" style="border-bottom:1px solid #eee;padding:12px 0;">
+            <div class="result-preview" style="font-size:14px;color:#333;cursor:pointer;" ondblclick="this.nextElementSibling.style.display='block';this.style.display='none'">
+              🗂️ 2010年燃气泄漏事故档案关联 —— <span style="color:#999;">双击查看全文</span>
+            </div>
+            <div class="result-full" style="display:none;font-size:14px;line-height:1.9;color:#444;padding:8px 0;">
+              <p style="text-indent:2em;margin-bottom:8px;">系统自动关联：2010年3月，同一所学校曾发生"燃气泄漏事故"，官方称3人受伤无人死亡。但2015年有退休教师匿名指出实情与报道不符。</p>
+              <a href="archives-2010.html" style="color:#1a56b8;font-size:13px;">→ 查看档案</a>
+            </div>
+          </div>
+        </div>
+        <button onclick="location.reload()" style="margin-top:16px;padding:6px 16px;border:1px solid #ccc;background:#f5f5f5;cursor:pointer;font-family:inherit;border-radius:3px;">← 返回新闻首页</button>
+      </div>`;
+    sidebar.style.display = 'none';
+    return;
+  }
+
+  // 搜索"滨海二中心小学"
+  if (query === '滨海二中心小学' || query.includes('滨海二中心')) {
+    mainArea.innerHTML = `
+      <div class="article-detail" style="padding:20px;">
+        <h1 class="article-title" style="font-size:20px;">🔍 搜索"${query}"——找到 3 条结果</h1>
+        <div style="margin-top:20px;">
+          <div class="search-result-item" style="border-bottom:1px solid #eee;padding:12px 0;">
+            <div class="result-preview" style="font-size:14px;color:#333;cursor:pointer;" ondblclick="this.nextElementSibling.style.display='block';this.style.display='none'">
+              🏫 滨海市第二中心小学 · 学校简介 —— <span style="color:#999;">双击查看全文</span>
+            </div>
+            <div class="result-full" style="display:none;font-size:14px;line-height:1.9;color:#444;padding:8px 0;">
+              <p style="text-indent:2em;margin-bottom:8px;">滨海市第二中心小学创建于1985年，位于滨海市老城区临海路38号。学校占地面积约18000平方米，现有教学班36个，在校学生约1500人，教职工92人。学校拥有教学楼、图书馆、体育馆及顶层天文观测台。近年来开展资优生辅导计划，为特殊才能学生提供个性化发展平台。现任校长王建国（2023年9月到任）。</p>
+            </div>
+          </div>
+          <div class="search-result-item" style="border-bottom:1px solid #eee;padding:12px 0;">
+            <div class="result-preview" style="font-size:14px;color:#333;cursor:pointer;" ondblclick="this.nextElementSibling.style.display='block';this.style.display='none'">
+              ⚠️ <span style="color:#c00;">「深潮计划」内幕！！</span> —— <span style="color:#c00;">【受限访问】</span>
+            </div>
+            <div class="result-full" style="display:none;font-size:14px;line-height:1.9;color:#444;padding:8px 0;">
+              <p style="color:#c00;font-weight:bold;">此文章已被限制访问，需要输入6位数字密码才能查看。</p>
+              <div style="margin:12px 0;">
+                <input type="password" id="deepTidePwd" placeholder="请输入6位数字密码" maxlength="6" style="padding:8px 12px;border:2px solid #c00;font-family:inherit;width:200px;letter-spacing:4px;text-align:center;" onkeydown="if(event.key==='Enter')checkDeepTidePwd()">
+                <button onclick="checkDeepTidePwd()" style="padding:8px 16px;background:#c00;color:#fff;border:none;cursor:pointer;font-family:inherit;margin-left:6px;">确认</button>
+              </div>
+              <div id="deepTideError" style="color:#c00;font-size:12px;display:none;">密码错误。</div>
+            </div>
+          </div>
+          <div class="search-result-item" style="border-bottom:1px solid #eee;padding:12px 0;">
+            <div class="result-preview" style="font-size:14px;color:#333;cursor:pointer;" ondblclick="this.nextElementSibling.style.display='block';this.style.display='none'">
+              📰 近期新闻汇总 —— <span style="color:#999;">双击查看全文</span>
+            </div>
+            <div class="result-full" style="display:none;font-size:14px;line-height:1.9;color:#444;padding:8px 0;">
+              <p style="text-indent:2em;margin-bottom:4px;">· <a href="article-missing.html">2024-03-16：学生失踪报道</a></p>
+              <p style="text-indent:2em;margin-bottom:4px;">· <a href="article-found.html">2024-03-22：学生找回公告</a></p>
+              <p style="text-indent:2em;margin-bottom:4px;">· <a href="archives-2003.html">2003-06-15：人防工程报道</a></p>
+              <p style="text-indent:2em;">· <a href="archives-2010.html">2010-03-10：燃气泄漏事故</a></p>
+            </div>
+          </div>
+        </div>
+        <button onclick="location.reload()" style="margin-top:16px;padding:6px 16px;border:1px solid #ccc;background:#f5f5f5;cursor:pointer;font-family:inherit;border-radius:3px;">← 返回新闻首页</button>
+      </div>`;
+    sidebar.style.display = 'none';
+    return;
+  }
+
+  // 默认搜索——高亮筛选
+  const articles = document.querySelectorAll('.news-list-item');
+  let found = false;
+  articles.forEach(a => {
+    const text = a.textContent.toLowerCase();
+    if (text.includes(query.toLowerCase())) {
+      a.style.background = '#fffef0';
+      found = true;
+    } else {
+      a.style.opacity = '0.4';
+    }
+  });
+  if (!found) {
+    alert('未找到相关新闻。');
+    articles.forEach(a => { a.style.opacity = '1'; a.style.background = ''; });
+  }
+  setTimeout(() => {
+    articles.forEach(a => { a.style.opacity = '1'; a.style.background = ''; });
+  }, 3000);
+}
+
+// 深潮计划密码检测
+function checkDeepTidePwd() {
+  const pw = document.getElementById('deepTidePwd').value;
+  if (pw === '200311') {
+    window.location.href = 'secret-file.html';
+  } else {
+    document.getElementById('deepTideError').style.display = 'block';
+  }
+}
+
+function showPasswordPrompt() {
+  document.getElementById('alertOverlay').style.display = 'none';
+  document.getElementById('passwordModal').style.display = 'flex';
+}
+
+function closeAlert() {
+  document.getElementById('alertOverlay').style.display = 'none';
+}
+
+function closePasswordModal() {
+  document.getElementById('passwordModal').style.display = 'none';
+  document.getElementById('passwordError').style.display = 'none';
+  document.getElementById('secretPassword').value = '';
+}
+
+function checkPassword() {
+  const pw = document.getElementById('secretPassword').value;
+  if (pw === '20030615') {
+    // 密码正确——跳转到机密页面
+    window.location.href = 'secret-file.html';
+  } else {
+    document.getElementById('passwordError').style.display = 'block';
+    document.getElementById('secretPassword').value = '';
+  }
+}
+
+// 回车搜索
+document.getElementById('newsSearchInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') doNewsSearch();
+});
+</script>
+
+</body>
+</html>
